@@ -400,11 +400,15 @@ zsh doctor.command
 
 ### 7.1 GPU 黑屏，只有鼠标指针
 
+忙活了两周，然后被 AI 1h 秒了
+
 **现象：** 启动几秒后 `Rendering not finished` → GPU 重启 → WindowServer 被看门狗杀死 → 黑屏仅剩鼠标指针。
 **根因：** `applyGcGolden()` 把联想 82TL 的寄存器值（`GL2C_ADDR_MATCH_MASK fffffff3`、`UTCL1_CTRL 100000`）写进本机 X35 ROM，固件随后写回 Navi23 的值（`ffffffcf` / `b00000`），guard 又改回去，来回拉扯卡死 GFX 引擎。
 **解决：** 在 `golden.cpp` 增加 `-rmbnogolden` 开关，跳过 GC golden 写入与 guard，保留 SDMA 同步。修复后 GPU 重启、硬件错误、KIQ 超时均为 0。
 
 ### 7.2 Wi‑Fi 与蓝牙反复崩溃
+
+蓝牙这块人类略胜一筹，AI 一直让我放弃蓝牙，然后人类给 AI 找项目。
 
 **现象：** 蓝牙面板显示虚构控制器（`Chipset: BCM_4350C2` / `Vendor ID 0x004C`），`bluetoothd` 每 30 秒崩溃重启；USB ID spoof 的 v1/v2/v3 全部失败，且都崩在同一偏移 `bluetoothd+0x7bd5f9`。
 **根因：** 病根在 USB 设备归属层，不在用户态白名单。USB 复合设备被 `AppleUSBHostCompositeDevice`（得分 60000）抢走，`bluetoothd` 独占打开失败后回落到假控制器，看门狗收集日志失败 → `abort()`。
@@ -424,10 +428,14 @@ zsh doctor.command
 
 ### 7.5 触控板完全不工作 + 触摸时键盘串字符
 
+也是，1.0 版本忙活好久，被 AI 5min 秒了
+
 **根因：** DSDT 中 `TPD0`(ELAN2310) / `TPD1`(GXT7863) 的 `_STA` 要求 `TPOS >= 0x60`，而 macOS 不回答 Windows OSI，`TPOS=0` → 设备被 ACPI 隐藏，`VoodooI2CHID` 无设备可匹配；同时 PS2 栈与 I2C 触控板冲突导致键盘串字符。
 **解决：** 对 DSDT 做两条 19 字节等长补丁，把 `TPOS >= 0x60` 改为 `TPOS >= 0x00`（对无符号字节恒真），保留 `THPD` 型号判断。触控板由 I2C HID 驱动，键盘恢复正常。
 
 ### 7.6 概率性卡 `[EB|LOG:EXITBS:START]`
+
+同上，这个 Bug 在调试阶段真的很折磨，我还是在最后阶段修的
 
 **认知：** 这行其实是 OC 日志正常结尾（`ExitBootServices` 后日志停止写入），真正的卡点是概率性启动失败。
 **根因：** `ProvideCustomSlide=True` 时 boot.efi 每次随机注入 `slide=N`（80–255），某些值在本平台会挂死。
@@ -439,7 +447,7 @@ zsh doctor.command
 - OpenCore 1.0.8 **DEBUG → RELEASE**（只换 `BOOTx64.efi`、`OpenCore.efi`、`OpenRuntime.efi`）
 - 启用启动 GUI：GoldenGate 主题 + 当前壁纸自制 `Background.icns`（`ic07`/`ic13` 均为 2560×1600）
 - 关闭全部调试日志参数与 `Misc/Debug` 开关，实现静默启动
-- 设置 `Misc/Security/AllowSetDefault=True`，可在 OpenCanopy 菜单中把 macOS Tahoe 设为默认启动项（备份 `config-before-setdefault-20261201-1220.plist`）
+- 设置 `Misc/Security/AllowSetDefault=True`，可在 OpenCanopy 菜单中把 macOS Tahoe 设为默认启动项
 - 移除从未加载的 `SMCAMDProcessor.kext`
 - 删除假 HDEF 路径 `PciRoot(0x0)/Pci(0x1b,0x0)`（`layout-id=1`，Intel 旧路径，本机无此设备）。保留真路径 `PciRoot(0x1)/Pci(0x8,0x1)/Pci(0x0,0x6)` 的 `layout-id=15`
 
@@ -479,5 +487,5 @@ zsh doctor.command
 - [corpnewt/SSDTTime](https://github.com/corpnewt/SSDTTime)、[corpnewt/ProperTree](https://github.com/corpnewt/ProperTree) — ACPI 与配置工具
 - xlnc — AppleMCEReporterDisabler
 
-- WorkBuddy（我的 Agent）、Claude Code（显卡驱动作者的 Agent）：神秘嘉宾
+- WorkBuddy（我的 Agent）、Claude Code（显卡驱动作者的 Agent）— 神秘嘉宾
 
