@@ -97,7 +97,7 @@
 
 ### 5.3 制作 macOS Tahoe 26.7 启动盘
 
-本教程译自 https://github.com/rthh21/660m-Metal，有改动。这一步请使用你的临时 macOS，或是前文提到过的 Mac。
+本教程译自 https://github.com/rthh21/660m-Metal/README.md，有改动。这一步请使用你的临时 macOS，或是前文提到过的 Mac。
 
 > [!WARNING]
 >
@@ -127,7 +127,7 @@ sudo "/Applications/Install macOS Tahoe.app/Contents/Resources/createinstallmedi
 
 ### 5.4 安装 macOS Tahoe 26.7
 
-本教程译自 https://github.com/rthh21/660m-Metal，有改动。
+本教程译自 https://github.com/rthh21/660m-Metal/README.md，有改动。
 
 首先让 macOS 在没有 GPU 驱动的情况下跑起来。画面能显示，但一切都很慢、动画卡顿——这是正常的。
 
@@ -143,7 +143,7 @@ sw_vers -buildVersion
 
 让笔记本不插 U 盘也能启动：把 EFI 文件夹复制到内置磁盘的 EFI 分区，方法见 [Moving OpenCore from USB to macOS drive](https://dortania.github.io/OpenCore-Post-Install/universal/oc2hdd.html)。
 
-现在你有了一个能运行但很慢的 macOS。保持这份 EFI 原样不要动：如果第 8 步出问题，它是你的退路。
+现在你有了一个能运行但很慢的 macOS。保持这份 EFI 原样不要动：如果下一步出问题，它是你的退路。
 
 ### 5.5 部署 Release 版 EFI
 
@@ -159,7 +159,7 @@ sw_vers -buildVersion
 
 这一节特别说明一下本 EFI 使用的显卡驱动。原仓库 https://github.com/rthh21/660m-Metal 虽然成功驱动了 Radeon 660M，但似乎有点草台班子，一大堆仅仅适用于 Lenovo 82TL（原作者的测试机）的配置被端上了台面。https://github.com/copws/660m-Metal 是我改了部分代码（其实是我的 Agent）之后的显卡驱动源代码仓库，有兴趣可以前往观看，里面详细标注了改了哪些代码，驱动了哪些功能。下文无特殊说明，就使用我 fork 的仓库。
 
-如果你发现预制的显卡驱动在你的机器上无法使用，或是你的 UMA 显存大小不是 2GB，请根据以下教程构建自己的 kext。本教程译自 https://github.com/rthh21/660m-Metal，有改动。
+如果你发现预制的显卡驱动在你的机器上无法使用，或是你的 UMA 显存大小不是 2GB，请根据以下教程构建自己的 kext。本教程译自 https://github.com/rthh21/660m-Metal/README.md，有改动。
 
 ### 6.1 在 Linux 中读取 GPU 数据
 
