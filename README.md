@@ -93,7 +93,7 @@
 >
 > 如果你已经有一台 Apple Silicon Mac（或是 SMBIOS 支持 macOS Tahoe 的白苹果或黑苹果），那么你可以跳过这一步，直接来到 5.3。
 
-首先依照 Dortania 的教程下载 macOS Recovery 系统（建议安装 macOS Tahoe）。然后用 Debug 版 EFI 启动，走完安装流程即可。由于我们此处没有用到显卡驱动，所以步骤与 Dortania 无异。
+首先依照 Dortania 的教程下载 macOS Recovery 系统（建议安装 macOS Tahoe）。然后用 Debug 版 EFI 启动（注意要生成 SMBIOS），走完安装流程即可。由于我们此处没有用到显卡驱动，所以步骤与 Dortania 无异。
 
 ### 5.3 制作 macOS Tahoe 26.7 启动盘
 
@@ -147,7 +147,7 @@ sw_vers -buildVersion
 
 ### 5.5 部署 Release 版 EFI
 
-用 Release 版 EFI（即正式 EFI）启动，大功告成。如果遇到问题，请开启调试选项调试，或给本仓库提交 Issue。如果是显卡驱动问题，请根据下面的指示自己构建 Rembrandt660M.kext。
+用 Release 版 EFI（即正式 EFI）启动（将之前生成过的 SMBIOS 移至 Release 版），大功告成。如果遇到问题，请开启调试选项调试，或给本仓库提交 Issue。如果是显卡驱动问题，请根据下面的指示自己构建 Rembrandt660M.kext。
 
 接下来根据显卡驱动作者的指示，进行如下操作：
 
