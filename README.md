@@ -32,28 +32,29 @@
 | CPU 调频与电源管理                 | 无需额外 kext；`SSDT-PLUG-ALT.aml` 注入 `plugin-type=1`      |
 | GPU / Metal 加速 / 视频解码 / 调频 | `Rembrandt660M.kext`（主驱动程序）                           |
 | 亮度滑块 / 亮度键                  | `RmbPanel660M.kext`（亮度滑块修复）、`BrightnessKeys.kext`（亮度键修复） |
-| Wi‑Fi                              | `AirportMtkWlan.kext`                                        |
-| 蓝牙                               | `SimpleMtkBtFw.kext`、`SimpleMtkBtPatcher.kext`、`BlueToolFixup.kext` |
+| Wi‑Fi                              | `AirportMtkWlan.kext` |
+| 蓝牙                               | `AirportMtkBtFw.kext` + `AirportMtkBtPatcher.kext` |
 | 声卡输出 / 扬声器                  | `SimpleHDA.kext` 、`AppleALC.kext`                           |
 | 启动音（boot chime）               | `AudioDxe.efi` + `Resources/Audio/OCEFIAudio_VoiceOver_Boot.mp3` |
 | 键盘                               | `VoodooPS2Controller.kext` + `VoodooPS2Keyboard.kext`        |
 | 触控板（含多指手势）               | `VoodooI2C.kext`、`VoodooGPIO.kext`、`VoodooI2CServices.kext`、`VoodooI2CHID.kext`、`VoodooInput.kext` |
 | 电池状态                           | `VirtualSMC.kext` + `SMCBatteryManager.kext`                 |
 | NVMe / SSD                         | `NVMeFix.kext`                                               |
+| AirDrop / 自动解锁 / 接力（AWDL） | `AirportMtkWlan.kext`（2.0 说过这个不可能支持，然后被打脸了） |
 
 ### ⚠️ 不工作 / 已知限制
 
-| 项目                                             | 说明                                                         |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| 原生睡眠（S3 / 深度睡眠）                        | 原驱动对 Lenovo 82TL 的适配太深，作者无力修改，本人也用不上，故不驱动。 |
-| Continuity / Handoff / AirDrop / iPhone 蓝牙配对 | 联发科卡还想要这些                                           |
-| CPU 温度 / 频率传感器读数                        | 其实是可以驱动的，奈何 kext 十分实验性，会导致严重的随机 kernel panic，遂不装驱动。参见 https://dortania.github.io/OpenCore-Post-Install/universal/pm.html#amd-cpu-power-management |
-| 麦克风                                           | 不工作，没驱动。参见 https://dortania.github.io/OpenCore-Post-Install/universal/audio.html#no-mic-on-amd |
+| 项目                      | 说明                                                         |
+| ------------------------- | ------------------------------------------------------------ |
+| 原生睡眠（S3 / 深度睡眠） | 原驱动对 Lenovo 82TL 的适配太深，作者无力修改，本人也用不上，故不驱动。 |
+| CPU 温度 / 频率传感器读数 | 其实是可以驱动的，奈何 kext 十分实验性，会导致严重的随机 kernel panic，遂不装驱动。参见 https://dortania.github.io/OpenCore-Post-Install/universal/pm.html#amd-cpu-power-management |
+| 麦克风                    | 不工作，没驱动。参见 https://dortania.github.io/OpenCore-Post-Install/universal/audio.html#no-mic-on-amd |
 
 ---
 
 ## 3. 已知问题
 
+- [2.1 更新] Wi-Fi 连接不稳定，通常一次连接需要 10min 及以上。不过如果你不常切换 EFI/Wi-Fi，连接一次之后再连第二次就很轻松了。
 - 开启 Boot-chime 时有概率在启动过程中随机出现杂音，但它们对于 macOS 是无害的。不喜可以关闭 Boot-chime，或是直接移除 AudioDxe.efi 以根治；
 - 启动过程会出现花屏，但它们是无害的；
 - 如果你开了台前调度，你可能会感觉有点卡，这是正常的，由于这台设备性能也就这样；
@@ -148,6 +149,10 @@ sw_vers -buildVersion
 ### 5.5 部署 Release 版 EFI
 
 用 Release 版 EFI（即正式 EFI）启动（将之前生成过的 SMBIOS 移至 Release 版），大功告成。如果遇到问题，请开启调试选项调试，或给本仓库提交 Issue。如果是显卡驱动问题，请根据下面的指示自己构建 Rembrandt660M.kext。
+
+如果你确定显卡驱动的基本功能均可用，请先安装 Wi-Fi / 蓝牙驱动。如果你的 EFI 是直接从我的仓库 Copy 过来的，你应该可以看见 AirportMtkWlan Installer，点击运行，然后 Deploy All 3 to EFI（可能需要你将 EFI 本地安装），然后重启享用 Wi-Fi 和蓝牙。第一次连接 Wi-Fi 可能有点慢，这是正常的。
+
+![3.png](Images/3.png)
 
 接下来根据显卡驱动作者的指示，进行如下操作：
 
@@ -412,7 +417,9 @@ zsh doctor.command
 
 **现象：** 蓝牙面板显示虚构控制器（`Chipset: BCM_4350C2` / `Vendor ID 0x004C`），`bluetoothd` 每 30 秒崩溃重启；USB ID spoof 的 v1/v2/v3 全部失败，且都崩在同一偏移 `bluetoothd+0x7bd5f9`。
 **根因：** 病根在 USB 设备归属层，不在用户态白名单。USB 复合设备被 `AppleUSBHostCompositeDevice`（得分 60000）抢走，`bluetoothd` 独占打开失败后回落到假控制器，看门狗收集日志失败 → `abort()`。
-**解决：** 放弃 USB ID spoof，改用 `mnnobre/SimpleMtkBtFw` + `BlueToolFixup`，并写入 NVRAM 变量 `bluetoothExternalDongleFailed=00` 与 `bluetoothInternalControllerInfo`（14 字节零）。识别到真实 MAC 与 `THIRD_PARTY_DONGLE`，固件正常上传，零崩溃。
+**解决（历史方案，已被取代）：** 放弃 USB ID spoof，改用 `mnnobre/SimpleMtkBtFw` + `BlueToolFixup`，并写入 NVRAM 变量 `bluetoothExternalDongleFailed=00` 与 `bluetoothInternalControllerInfo`（14 字节零）。识别到真实 MAC 与 `THIRD_PARTY_DONGLE`，固件正常上传，零崩溃。
+
+**2026.12.6 更新：** 改用最新版 `AirportMtkWlan Installer` 安装 2.4.2 全套驱动后，`SimpleMtkBtFw`、`SimpleMtkBtPatcher`、`BlueToolFixup` 三个补丁**不再需要**——新版 `AirportMtkBtFw.kext` + `AirportMtkBtPatcher.kext` 直接可用，且 `AirportMtkWlan.kext` 2.4.2 原生支持 **AWDL**（隔空投送 / 自动解锁）。实测 `awdl0` 接口 `UP,RUNNING`，系统报告 `AirDrop: Supported`、`Auto Unlock: Supported`。因此从仓库 Release EFI 中清空了这四款 kext，由 Installer 在用户机器上按需安装；两个 EFI_DEBUG 则内置新版 2.4.2 驱动以便离线排障。详见 7.9。
 
 ### 7.3 亮度滑块消失
 
@@ -457,6 +464,31 @@ zsh doctor.command
 
 **解决：** 用 `lameenc` 把 `Resources/Audio/OCEFIAudio_VoiceOver_Boot.mp3` 重采样为 **48kHz / 96kbps**（原 44.1kHz 版备份为 `OCEFIAudio_VoiceOver_Boot.mp3.orig-44k-20261130-2220`）；日志变为 `is 64 2 2 … Success`，启动音正常。相关配置：`AudioSupport=True`、`AudioDevice=PciRoot(0x1)/Pci(0x8,0x1)/Pci(0x0,0x6)`、`AudioCodec=0`、`PlayChime=Enabled`、`AudioOutMask=-1`、`SetupDelay=500`，`AudioDxe.efi` 已启用，`StartupMute=00`。
 
+### 7.9 无线驱动升级到 AirportMtkWlan 2.4.2 全套（AWDL 可用）
+
+**背景：** 旧方案是 `AirportMtkWlan.kext` 2.3.2 + `SimpleMtkBtFw` + `SimpleMtkBtPatcher` + `BlueToolFixup` 四件套，且需要 USB ID spoof、NVRAM 变量等一系列补丁才能稳定。
+
+**新方案：** 用最新版 `AirportMtkWlan Installer`（Full Suite）安装 2.4.2 驱动，只需三款 kext：
+
+| kext | 版本 | Bundle ID | 作用 |
+| ---- | ---- | --------- | ---- |
+| `AirportMtkWlan.kext` | 2.4.2 | `com.flxxxxddd.AirportMtkWlan` | Wi‑Fi（config 中限定 `MinKernel=25.0.0`、`MaxKernel=25.99.99`） |
+| `AirportMtkBtPatcher.kext` | 2.4.2 | `com.arxusion.AirportMtkBtPatcher` | 蓝牙补丁（依赖 Lilu ≥ 1.2.0） |
+| `AirportMtkBtFw.kext` | 2.4.2 | `com.arxusion.AirportMtkBtFw` | 蓝牙固件 |
+
+**实测结果（2026.12.6，macOS 26.7 / 25G229）：**
+
+- `kextstat`：`AirportMtkWlan 2.4.2`、`AirportMtkBtPatcher 2.4.2`、`AirportMtkBtFw 2.4.2` 全部加载
+- `ifconfig awdl0`：`flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST>`，有 IPv6 链路本地地址 → **AWDL 可用**
+- `system_profiler SPAirPortDataType`：`AirDrop: Supported`、`Auto Unlock: Supported` → **隔空投送 / 自动解锁可用**
+- Wi‑Fi 已连接 802.11ax（5GHz 80MHz，MCS 11），蓝牙正常
+
+**EFI 改动：**
+
+- **仓库 `EFI/`（Release）**：清空四款旧无线 kext（`AirportMtkWlan`、`BlueToolFixup`、`SimpleMtkBtFw`、`SimpleMtkBtPatcher`），并从 `Kernel/Add` 删除对应四条。Release EFI 现在**不含无线驱动**，请按官方 Installer 的说明安装 2.4.2 驱动。备份：`EFI/OC/backup/config-before-wireless-cleanup-20261206-100349.plist`
+- **仓库 `EFI_DEBUG/` 与实时 `/Volumes/EFI/EFI_DEBUG/`**：旧驱动换成新版 2.4.2 三件套，配置条目与运行 EFI 一致。备份：`OC/backup/config-before-wireless-upgrade-20261206-100349.plist`
+- NVRAM 变量 `bluetoothExternalDongleFailed`、`bluetoothInternalControllerInfo` 保留（运行 EFI 中也保留，无害）
+
 ---
 
 ## 5. 致谢
@@ -472,9 +504,8 @@ zsh doctor.command
 
 - [rthh21/660m-Metal](https://github.com/rthh21/660m-Metal) — Rembrandt660M 与 RmbPanel660M，本项目的核心补丁基础
 
-- [mnnobre/AirportMtkWlan](https://github.com/mnnobre/AirportMtkWlan) — MT7921 Wi‑Fi
-- [mnnobre/SimpleMtkBtFw](https://github.com/mnnobre/SimpleMtkBtFw)（基于 [laobamac/SimpleMtkBtFw](https://github.com/laobamac/SimpleMtkBtFw)）— MT7961 蓝牙固件
-- [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) — BlueToolFixup
+- [mnnobre/AirportMtkWlan](https://github.com/mnnobre/AirportMtkWlan) — MT7921/MT7922 Wi‑Fi 与蓝牙全套驱动（2.4.2，原生支持 AWDL；旧方案所需的 SimpleMtkBtFw / SimpleMtkBtPatcher / BlueToolFixup 已被取代）
+- [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) — 旧方案 BlueToolFixup（已移除）
 
 - [laobamac/SimpleHDA](https://github.com/laobamac/SimpleHDA) — Tahoe 原生 AppleHDA 恢复
 - [acidanthera/AppleALC](https://github.com/acidanthera/AppleALC) — 声卡布局补丁

@@ -5,29 +5,29 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>SimpleMtkBtPatcher</string>
+	<string>AirportMtkBtPatcher</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.laobamac.SimpleMtkBtPatcher</string>
+	<string>com.arxusion.AirportMtkBtPatcher</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>SimpleMtkBtPatcher</string>
+	<string>AirportMtkBtPatcher</string>
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>2.4.2</string>
 	<key>CFBundleVersion</key>
-	<string>1.0.0</string>
+	<string>2.4.2</string>
 	<key>IOKitPersonalities</key>
 	<dict>
-		<key>SimpleMtkBtPatcher</key>
+		<key>AirportMtkBtPatcher</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.laobamac.SimpleMtkBtPatcher</string>
+			<string>com.arxusion.AirportMtkBtPatcher</string>
 			<key>IOClass</key>
-			<string>SimpleMtkBtPatcher</string>
+			<string>AirportMtkBtPatcher</string>
 			<key>IOMatchCategory</key>
-			<string>SimpleMtkBtPatcher</string>
+			<string>AirportMtkBtPatcher</string>
 			<key>IOProviderClass</key>
 			<string>IOResources</string>
 			<key>IOResourceMatch</key>
@@ -35,13 +35,11 @@
 		</dict>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2022 zxystd. Copyright © 2026 laobamac. All rights reserved.</string>
+	<string>Copyright © 2022 zxystd. Copyright © 2026 Aswini Soni (@Arxusion). All rights reserved.</string>
 	<key>OSBundleLibraries</key>
 	<dict>
 		<key>as.vit9696.Lilu</key>
 		<string>1.2.0</string>
-		<key>com.apple.iokit.IOUSBHostFamily</key>
-		<string>1.2</string>
 		<key>com.apple.kpi.bsd</key>
 		<string>12.0.0</string>
 		<key>com.apple.kpi.dsep</key>
@@ -55,5 +53,7 @@
 		<key>com.apple.kpi.unsupported</key>
 		<string>12.0.0</string>
 	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
 </dict>
 </plist>
