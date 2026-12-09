@@ -14,47 +14,47 @@
 		</data>
 		<key>Resources/kexts/SimpleMtkWlan.kext/Contents/Info.plist</key>
 		<data>
-		xdQkorivmiCqNcTu0SLtG/8kmkQ=
+		wy5gaKbEMgUrHjfLyZ1cUtByfms=
 		</data>
 		<key>Resources/kexts/SimpleMtkWlan.kext/Contents/MacOS/SimpleMtkWlan</key>
 		<data>
-		QZyyduSxbL0hlNfu572rZfewf3w=
+		oIioYgDQfOpX+OI2rdBGbanWeFQ=
 		</data>
 		<key>Resources/kexts/bluetooth/AirportMtkBtFw.kext/Contents/Info.plist</key>
 		<data>
-		np5ROKNOMiC5iy+gWyQt17cvwts=
+		BgzyVMCEG5q0tdfVuVlFGXREvmw=
 		</data>
 		<key>Resources/kexts/bluetooth/AirportMtkBtFw.kext/Contents/MacOS/AirportMtkBtFw</key>
 		<data>
-		qbAiRLD3c3d3fhk2hU09qm01RlM=
+		Qegairw+Luj6bz8V+7eCeObesoY=
 		</data>
 		<key>Resources/kexts/bluetooth/AirportMtkBtPatcher.kext/Contents/Info.plist</key>
 		<data>
-		wHKBswMVgGqg75Z/29F2D4jn+WQ=
+		TVemCGM0om1o20krJtRjhxiSFNc=
 		</data>
 		<key>Resources/kexts/bluetooth/AirportMtkBtPatcher.kext/Contents/MacOS/AirportMtkBtPatcher</key>
 		<data>
-		hoKlX5vqTYEdjSUTND4lpzG+eNs=
+		xlG5TBQs52uFifkKzaMmjdzH/GM=
 		</data>
 		<key>Resources/kexts/sequoia/AirportMtkWlan.kext/Contents/Info.plist</key>
 		<data>
-		kabjbSbPa5O0oEFgvnyPOVGWlCw=
+		5xCv0ZbuNUqFVeklrgNeVnC4cgY=
 		</data>
 		<key>Resources/kexts/sequoia/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan</key>
 		<data>
-		+LUB1S8Q0ntUiZ9BbJkDlNP3Bkg=
+		2fJGdy7nNeMNx95y9MEapnNwvFg=
 		</data>
 		<key>Resources/kexts/tahoe/AirportMtkWlan.kext/Contents/Info.plist</key>
 		<data>
-		kabjbSbPa5O0oEFgvnyPOVGWlCw=
+		5xCv0ZbuNUqFVeklrgNeVnC4cgY=
 		</data>
 		<key>Resources/kexts/tahoe/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan</key>
 		<data>
-		kJUyiquPMI/ibt/4a4wqo8lmrbo=
+		Y8hKvpzQmEh3Piyzqk4qrIYq1Us=
 		</data>
 		<key>Resources/mtk-grab-logs.sh</key>
 		<data>
-		oOSJGg/DxyAgD3HBfHktj29NGdg=
+		j5qw+aJhhhIVXJQUpoXhg8WVJ50=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -77,77 +77,77 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			CpKoajHfmFgxhGAWlEVSTPplxOmLdhKfqQHwyLSAlA0=
+			WxoHjJ0vWmBlzVeS6zvhaRpZBxx9X/pEk20ZqoBiWgc=
 			</data>
 		</dict>
 		<key>Resources/kexts/SimpleMtkWlan.kext/Contents/MacOS/SimpleMtkWlan</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7Yc93CUSh+mkh8D3J/8JKoBBAvP7x60xqIOf/W+QsXI=
+			q4VMYvVdxOX4cOhvpcOODLRYiazpT/ZIlLh+21UZDho=
 			</data>
 		</dict>
 		<key>Resources/kexts/bluetooth/AirportMtkBtFw.kext/Contents/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kSbBxRIS0fM9U+rx2gLp69L3MmO3gUuqNH9qf0NWVfk=
+			scAJhpHobjsc4C6uCgLmVh/Ynr6dV5RawqrHHyXdquk=
 			</data>
 		</dict>
 		<key>Resources/kexts/bluetooth/AirportMtkBtFw.kext/Contents/MacOS/AirportMtkBtFw</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			RDo98VRdOYKXLDKKqxMmFCy1mJBo2KZh+954JkAwfkk=
+			hquKAROkINWp8D77HMf7Wne424y2glBRV5YLs2dFVH0=
 			</data>
 		</dict>
 		<key>Resources/kexts/bluetooth/AirportMtkBtPatcher.kext/Contents/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kvc/niVr3iYgFsDNwQDtY2d5wL6ZXje548K5Kj8XJGE=
+			IAbxIg3MKI+SK6ZhIq4dDmEKVo9G9l2O9UdnvZBeH4M=
 			</data>
 		</dict>
 		<key>Resources/kexts/bluetooth/AirportMtkBtPatcher.kext/Contents/MacOS/AirportMtkBtPatcher</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			a5tlOO2lMpkhxVN7aja84AAh0jPVFf32UrpeyTEz8qI=
+			jMVevvJ29d+ekYbzj04CVyJnDYblWhKEvdaIHYMXB4c=
 			</data>
 		</dict>
 		<key>Resources/kexts/sequoia/AirportMtkWlan.kext/Contents/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			77FPFrpsQamt5lcIGkJKvVY/zI5JCCIIvHSE+nCjs/s=
+			icPtA0phmKGeLcD23SYNGGqDTkerKW5l3xqNnHaHZxE=
 			</data>
 		</dict>
 		<key>Resources/kexts/sequoia/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AxuMO4bphx2L4j+g9nIe0mxbrrYhUm7wT9C5lxomkHQ=
+			u2C9MOmkCusda1TwADoaYZ0dfuUS1xHyDsTYDFUO2c8=
 			</data>
 		</dict>
 		<key>Resources/kexts/tahoe/AirportMtkWlan.kext/Contents/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			77FPFrpsQamt5lcIGkJKvVY/zI5JCCIIvHSE+nCjs/s=
+			icPtA0phmKGeLcD23SYNGGqDTkerKW5l3xqNnHaHZxE=
 			</data>
 		</dict>
 		<key>Resources/kexts/tahoe/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AZSrbgNdCphdkzgqWFDX3Si+U1RyJnyrLLSc/yJhgSQ=
+			5fwuvxf6O9Xjx+UYPFnNxajnf/93wpVe9N5OBlWxt1g=
 			</data>
 		</dict>
 		<key>Resources/mtk-grab-logs.sh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iNPUeuHeJ60QtUkKU/X3VdKcYdjVFzcP+v/mzv0+838=
+			3j9yRKmBm2uCl4gtMgwCDsni4Ak7s/ZIOigBGOdjD1Q=
 			</data>
 		</dict>
 	</dict>
