@@ -7,7 +7,7 @@ set -u
 set -o pipefail
 umask 077
 
-TOOL_VERSION="2.4.3"
+TOOL_VERSION="2.4.6"
 PATH=/usr/bin:/bin:/usr/sbin:/sbin
 export PATH
 
@@ -457,6 +457,8 @@ fi
     echo "csr-active-config: $(nvram 7C436110-AB2A-4BBB-A880-FE41995C9F82:csr-active-config 2>/dev/null | cut -f2- || echo '(not set)')"
     echo "opencore-version: $(nvram 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:opencore-version 2>/dev/null | cut -f2- || echo '(absent)')"
     echo "opencore-boot-path: $(nvram 4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:boot-path 2>/dev/null | cut -f2- || echo '(absent)')"
+    echo "bluetoothInternalControllerInfo: $(nvram 7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothInternalControllerInfo 2>/dev/null | cut -f2- || echo '(not set)')"
+    echo "bluetoothExternalDongleFailed: $(nvram 7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothExternalDongleFailed 2>/dev/null | cut -f2- || echo '(not set)')"
     echo "mtk-wifi-band: $(nvram 7C436110-AB2A-4BBB-A880-FE41995C9F82:mtk-wifi-band 2>/dev/null | cut -f2- || echo '(not set)')"
     echo "mtk-wifi-cc: $(nvram 7C436110-AB2A-4BBB-A880-FE41995C9F82:mtk-wifi-cc 2>/dev/null | cut -f2- || echo '(not set)')"
     echo "nmx-wifi-band: $(nvram 7C436110-AB2A-4BBB-A880-FE41995C9F82:nmx-wifi-band 2>/dev/null | cut -f2- || echo '(not set)')"
@@ -523,13 +525,16 @@ fi
     echo
     echo "=== USB MediaTek / Bluetooth Combo Check ==="
     USB_RAW=$(bounded 15 ioreg -p IOUSB -l -w0 2>&1 || true)
-    if [ -z "$FIXTURE_DIR" ] && ! printf '%s\n' "$USB_RAW" | grep -q '\+-o '; then
-        USB_RAW=$(bounded 15 ioreg -r -c IOUSBHostDevice -l -w0 2>&1 || true)
+    if [ -z "$FIXTURE_DIR" ]; then
+        case "$USB_RAW" in
+            *"+-o "*) ;;
+            *) USB_RAW=$(bounded 15 ioreg -r -c IOUSBHostDevice -l -w0 2>&1 || true) ;;
+        esac
     fi
     printf '%s\n' "$USB_RAW" | awk '
         /\+-o / { block=$0; keep=0; next }
-        /(MediaTek|MTK|MT79|RZ6|0x0e8d|idVendor.*(3725|5075)|14c3|Bluetooth)/ { keep=1 }
-        /"(USB Product Name|USB Vendor Name|idVendor|idProduct|bcdDevice|locationID|sessionID|kUSBVendorString|kUSBProductString)"/ { block = block "\n" $0 }
+        /(MediaTek|MTK|MT79|RZ6|0x0e8d|0x0489|0x04ca|0x13d3|idVendor.*(1161|1226|3725|5075|13813)|14c3|Bluetooth|AirportMtkBt)/ { keep=1 }
+        /"(USB Product Name|USB Vendor Name|idVendor|idProduct|bcdDevice|locationID|sessionID|kUSBVendorString|kUSBProductString|FirmwareLoaded|fw_name|IOClass)"/ { block = block "\n" $0 }
         /^ *\}$/ { if (keep) print block "\n"; keep=0 }'
     echo
     echo "=== SPPCIDataType (Network/Wireless Cards) ==="
@@ -623,7 +628,7 @@ progress "Collecting kernel Wi-Fi and driver logs..."
     elif [ -n "$FIXTURE_DIR" ]; then
         echo "(no fixture kernel log)"
     else
-        PRED_KERNEL='process == "kernel" AND (eventMessage CONTAINS[c] "mtk" OR eventMessage CONTAINS[c] "mwx" OR eventMessage CONTAINS[c] "AirportMtk" OR eventMessage CONTAINS[c] "SimpleMtk" OR eventMessage CONTAINS[c] "AirportItlwm" OR eventMessage CONTAINS[c] "itlwm" OR eventMessage CONTAINS[c] "80211" OR eventMessage CONTAINS[c] "WCL" OR eventMessage CONTAINS[c] "Skywalk" OR eventMessage CONTAINS[c] "shutdown cause" OR eventMessage CONTAINS[c] "panic" OR sender CONTAINS[c] "Mtk" OR sender CONTAINS[c] "80211" OR sender CONTAINS[c] "Skywalk")'
+        PRED_KERNEL='process == "kernel" AND (eventMessage CONTAINS[c] "mtk" OR eventMessage CONTAINS[c] "mwx" OR eventMessage CONTAINS[c] "smbtp" OR eventMessage CONTAINS[c] "AirportMtk" OR eventMessage CONTAINS[c] "SimpleMtk" OR eventMessage CONTAINS[c] "AirportItlwm" OR eventMessage CONTAINS[c] "itlwm" OR eventMessage CONTAINS[c] "80211" OR eventMessage CONTAINS[c] "WCL" OR eventMessage CONTAINS[c] "Skywalk" OR eventMessage CONTAINS[c] "shutdown cause" OR eventMessage CONTAINS[c] "panic" OR sender CONTAINS[c] "Mtk" OR sender CONTAINS[c] "80211" OR sender CONTAINS[c] "Skywalk")'
         if [ -n "$BOOT_SEC" ]; then
             rc=0
             lshow 25 --start "$(date -r "$BOOT_SEC" '+%Y-%m-%d %H:%M:%S')" --style compact --predicate "$PRED_KERNEL" 2>&1 || rc=$?
@@ -641,9 +646,9 @@ progress "Collecting kernel Wi-Fi and driver logs..."
     echo
     echo "=== Kernel Ring Buffer (dmesg) ==="
     if [ -n "$FIXTURE_DIR" ] && [ -f "$FIXTURE_DIR/dmesg.txt" ]; then
-        grep -iE 'mtk|mwx|airport|itlwm|80211|skywalk|wcl|vtd|iommu|pcie|pci14c3' "$FIXTURE_DIR/dmesg.txt" || tail -n 200 "$FIXTURE_DIR/dmesg.txt"
+        grep -iE 'mtk|mwx|smbtp|airport|itlwm|80211|skywalk|wcl|vtd|iommu|pcie|pci14c3' "$FIXTURE_DIR/dmesg.txt" || tail -n 200 "$FIXTURE_DIR/dmesg.txt"
     elif [ "$(id -u)" -eq 0 ]; then
-        bounded 15 dmesg 2>&1 | grep -iE 'mtk|mwx|airport|itlwm|80211|skywalk|wcl|vtd|iommu|pcie|pci14c3|firmware' | headtail 400 400 || true
+        bounded 15 dmesg 2>&1 | grep -iE 'mtk|mwx|smbtp|airport|itlwm|80211|skywalk|wcl|vtd|iommu|pcie|pci14c3|firmware' | headtail 400 400 || true
     else
         echo "(not readable as non-root user; run Full Logs mode to include dmesg)"
     fi
@@ -699,6 +704,11 @@ progress "Collecting airportd, WiFiAgent, and kernelmanagerd logs..."
         lshow 20 --last 30m --style compact --predicate \
             'process == "airportd" OR process == "WiFiAgent" OR process == "wifip2pd" OR process == "wifivelocityd" OR subsystem == "com.apple.wifi" OR (process == "kernelmanagerd" AND (eventMessage CONTAINS[c] "mtk" OR eventMessage CONTAINS[c] "airport" OR eventMessage CONTAINS[c] "80211"))' \
             2>&1 | awk '!/(\[GET INTF NAME\]|APPLE80211_M_RSSI_CHANGED|Per-MLO link stats|Incoming QoS|INTERFACE ADDED EVENT)/' | cap_bytes 2097152 | squash_repeats | headtail 800 1600 || true
+        echo
+        echo "=== Bluetooth & AirDrop Userspace Key Events (last 10m) ==="
+        lshow 15 --last 10m --style compact --predicate \
+            '(process == "bluetoothd" AND (eventMessage CONTAINS[c] "bm3_usb" OR eventMessage CONTAINS[c] "SRS" OR eventMessage CONTAINS[c] "THIRD_PARTY" OR eventMessage CONTAINS[c] "BCM_" OR eventMessage CONTAINS[c] "Transport" OR eventMessage CONTAINS[c] "0xe00002d6" OR eventMessage CONTAINS[c] "Watchdog" OR eventMessage CONTAINS[c] "reason=" OR eventMessage CONTAINS[c] "Failed to read BT clock" OR eventMessage CONTAINS[c] "OLYMPIC")) OR (process == "sharingd" AND (eventMessage CONTAINS[c] "airdrop" OR eventMessage CONTAINS[c] "totalPeersDiscovered" OR eventMessage CONTAINS[c] "service name timeouts"))' \
+            2>&1 | cap_bytes 524288 | squash_repeats | headtail 250 500 || true
     fi
 } > "$ROOT_DIR/06-wifi-userspace-logs.txt" 2>&1
 redact_file_inplace "$ROOT_DIR/06-wifi-userspace-logs.txt"

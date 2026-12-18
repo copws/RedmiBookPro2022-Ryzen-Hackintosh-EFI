@@ -15,9 +15,9 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.4.3</string>
+	<string>2.4.6</string>
 	<key>CFBundleVersion</key>
-	<string>2.4.3</string>
+	<string>2.4.6</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>AirportMtkBtFw_MediaTek_Generic</key>
@@ -754,6 +754,57 @@
 			<integer>31008</integer>
 			<key>idVendor</key>
 			<integer>3725</integer>
+		</dict>
+		<key>AirportMtkBtFw_MT7920_0489_e134</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.arxusion.AirportMtkBtFw</string>
+			<key>IOClass</key>
+			<string>AirportMtkBtFw</string>
+			<key>IOMatchCategory</key>
+			<string>AirportMtkBtFw</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>57652</integer>
+			<key>idVendor</key>
+			<integer>1161</integer>
+		</dict>
+		<key>AirportMtkBtFw_MT7920_0489_e135</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.arxusion.AirportMtkBtFw</string>
+			<key>IOClass</key>
+			<string>AirportMtkBtFw</string>
+			<key>IOMatchCategory</key>
+			<string>AirportMtkBtFw</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>57653</integer>
+			<key>idVendor</key>
+			<integer>1161</integer>
+		</dict>
+		<key>AirportMtkBtFw_MT7920_0489_e158</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.arxusion.AirportMtkBtFw</string>
+			<key>IOClass</key>
+			<string>AirportMtkBtFw</string>
+			<key>IOMatchCategory</key>
+			<string>AirportMtkBtFw</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>57688</integer>
+			<key>idVendor</key>
+			<integer>1161</integer>
 		</dict>
 		<key>AirportMtkBtFw_MT7922_0e8d_7922</key>
 		<dict>
