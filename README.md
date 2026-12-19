@@ -54,7 +54,8 @@
 
 ## 3. 已知问题
 
-- [2.1 更新] Wi-Fi 连接不稳定，通常一次连接需要 10min 及以上。不过如果你不常切换 EFI/Wi-Fi，连接一次之后再连第二次就很轻松了。（又更新了一次，将 AirportMtkWlan 更新至 2.4.3 似乎有所改善）
+- Wi-Fi 仅支持 WPA，不支持 WPA2 及更高版本。你需要调整你的路由器让它支持 WPA。macOS 可能会报告不安全，这是正常的。
+- Edge 随机崩溃，几秒没反应然后恢复正常。
 - 开启 Boot-chime 时有概率在启动过程中随机出现杂音，但它们对于 macOS 是无害的。不喜可以关闭 Boot-chime，或是直接移除 AudioDxe.efi 以根治；
 - 启动过程会出现花屏，但它们是无害的；
 - 如果你开了台前调度，你可能会感觉有点卡，这是正常的，由于这台设备性能也就这样；
@@ -150,7 +151,7 @@ sw_vers -buildVersion
 
 用 Release 版 EFI（即正式 EFI）启动（将之前生成过的 SMBIOS 移至 Release 版），大功告成。如果遇到问题，请开启调试选项调试，或给本仓库提交 Issue。如果是显卡驱动问题，请根据下面的指示自己构建 Rembrandt660M.kext。
 
-如果你确定显卡驱动的基本功能均可用，请先安装 Wi-Fi / 蓝牙驱动。如果你的 EFI 是直接从我的仓库 Copy 过来的，你应该可以看见 AirportMtkWlan Installer，点击运行，然后 Deploy All 3 to EFI（可能需要你将 EFI 本地安装），然后重启享用 Wi-Fi 和蓝牙。第一次连接 Wi-Fi 可能有点慢，这是正常的。
+如果你确定显卡驱动的基本功能均可用，请先安装 Wi-Fi / 蓝牙驱动。如果你的 EFI 是直接从我的仓库 Copy 过来的，你应该可以看见 AirportMtkWlan Installer，点击运行，然后 Deploy All 3 to EFI（可能需要你将 EFI 本地安装），然后重启享用 Wi-Fi 和蓝牙。如果你无法连接你的 Wi-Fi，你可以检查一下你的路由器是否支持 WPA，由于本网卡只支持 WPA。
 
 ![3.png](Images/3.png)
 
